@@ -96,6 +96,6 @@ We kunnen dus zien bij neerslag het aantal mm dat is gevallen. In de fetchURL zi
 
 
 ### Resources
-https://meteoserver.nl/weersverwachting-API.php
-https://developer.dataplatform.knmi.nl/apis
-https://meteoserver.nl/weersverwachting-API.php
+* https://meteoserver.nl/weersverwachting-API.php
+* https://developer.dataplatform.knmi.nl/apis
+* https://meteoserver.nl/weersverwachting-API.php
