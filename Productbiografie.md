@@ -1,1 +1,2 @@
-Welcome to the meesterproef-2223 wiki!
+# inleiding productbiografie bRain | Daniël Vink
+Voor de eindopdracht van de minor Web development hebben wij verschillende cases voorgelegd gekregen. Uit deze cases heb ik gekozen om de opdracht bRAIN te doen omdat deze mij het meest aanspreekt. Voor deze opdracht schrijven wij ook een productbiografie waarin je het werk wat je verricht wekelijks documenteert en bijhoudt. Ik heb gekozen om dit te doen op mijn github wiki
