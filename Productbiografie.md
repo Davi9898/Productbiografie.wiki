@@ -93,6 +93,12 @@ zond_perc_dag
 
 We kunnen dus zien bij neerslag het aantal mm dat is gevallen. In de fetchURL zien we bij de query de parameter Groningen staan. Deze kunnen we dus veranderen naar de gewilde plaatsnaam. Dit is het eerste opzetstuk wat we nodig hebben om vervolgens onze applicatie te kunnen realiseren.
 
+## Debrief
+Ook heb ik deze week de debrief geschreven aan de hand van de handleiding die Koop Reynders ons gegeven heeft. Ik zag op de github repository staan dat we deze moesten gebruiken. Ik heb geprobeerd aan de hand van deze handleiding de debrief goed te beschrijven. Deze staat in onze design rationale.
+
+## Design
+We zijn deze week begonnen met het maken van het eerste design voor ons prototype. We hebben gekozen om het design te maken in Figma omdat je hier efficiënt samen kan werken. Brent en ik zijn hier voornamelijk mee bezig geweest en Martijn is dit vervolgens om gaan zetten in code. We hebben gekozen om een uitschuifbaar menu te maken waarin de gebruiker naar haar gegevens kan kijken. Hier kunnen de gegevens vervolgens aangepast worden wanneer er bijvoorbeeld een nieuwe regenton is aangeschaft. Ook moet dit gebeuren als je bijvoorbeeld verhuist naar een andere locatie. We hebben gekozen om de button voor het legen van de regenton rood te maken zodat dit meld aan de gebruiker dat dit een onomkeerbare stap is. Ook wordt er nog een melding verstuurt aan de gebruiker. De regenton is nu nog een beetje schaars gemaakt maar hier willen we uiteindelijk een eigen illustratie voor gebruiken.
+![Designvoorproductbio](https://github.com/Davi9898/Productbiografie/assets/76910947/79262809-86f4-4f60-b442-205c5822c8fe)
 
 
 ### Resources
