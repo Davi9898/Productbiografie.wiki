@@ -11,4 +11,72 @@ export const getWeatherData = (latitude, longitude, daily, timezone) => {
     .catch(error => console.error(`Error: ${error}`));
 }
 ```
-Vervolgens wanneer we deze hebben geschreven in een ander mapje kunnen we hem importeren in onze index.js om er gebruik van te maken. Vervolgens roepen we de functie aan en ontvangen we een JSON in de terminal. 
+Vervolgens wanneer we deze hebben geschreven in een ander mapje kunnen we hem importeren in onze index.js om er gebruik van te maken. Vervolgens roepen we de functie aan en ontvangen we een JSON in de terminal. We kunnen nu deze functie gebruiken om de latitude en longitude mee te geven als parameters en kunnen we specifieke data ophalen.
+
+```js
+getWeatherData(52.30, 5.62, 'precipitation_sum', 'Europe/Berlin')
+    .then(data => {
+        if (!userInfo.rainBarrelEmptied) {
+       
+        let totalRain = 0;
+        data.daily.precipitation_sum.forEach((precipitation) => {
+            totalRain += precipitation;
+        });
+        userInfo.rainAmount = parseFloat((totalRain * userInfo.roofSurface).toFixed(1));
+      
+        console.log(`Total rain collected: ${userInfo.rainAmount}`);
+    }
+    })
+    .catch(error => console.error(`Error: ${error}`));
+```
+Hiermee krijgen we de data terug van Slovenië omdat het momenteel erg droog is in Europa. Slovenië heeft enige neerslag de komende dagen dus ik hoop hiermee iets te kunnen testen.
+Achteraf bleek dit even lastiger gedaan voor mij dan ik dacht dus heb ik een test functie geschreven:
+```js
+function testRainCollection() {
+    if (!userInfo.rainBarrelEmptied) {
+    let fakeData = {
+      daily: {
+        precipitation_sum: [ 2.00, 2.00] // Adjust these values for different tests
+      }
+    };
+  
+    let totalRain = 0;
+    fakeData.daily.precipitation_sum.forEach((precipitation) => {
+      totalRain += precipitation;
+    });
+    
+    userInfo.roofSurface = 32; 
+    userInfo.rainAmount = (totalRain * userInfo.roofSurface).toFixed(1);
+    if (userInfo.rainAmount > 200) {
+        userInfo.rainAmount = 200;
+    }
+    console.log(`Total rain collected: ${userInfo.rainAmount}`);
+}
+  }
+```
+Deze heb ik vervolgens meegegeven aan de /test route zodat we hiermee kunnen testen. Ook zorg ik ervoor dat de index pagina de rendered wordt zodat we deze gewoon kunnen gebruiken.
+```js
+app.get('/test', (req, res) => {
+    testRainCollection(); 
+    res.render('index', { userInfo: userInfo });
+});
+```
+
+## Regenton
+Deze week heb ik het op me genomen om de regenton te gaan ontwerpen. Ik heb gekozen om een authentieke regenton te maken. Zo'n eentje die je in cartoons ziet. Omdat mensen denk ik vaak dit als beeld hebben bij een regenton. Deze ben ik gaan ontwerpen in Figma.
+![Group 43](https://github.com/Davi9898/Productbiografie/assets/76910947/db0231f4-4725-411f-88d6-bc3e925f0212)
+
+Vervolgens heb ik voor 5 verschillende 'thresholds' deze ton ontworpen. Hiermee kunnen we de gebruiker laten weten hoe vol de ton zit op een visuele wijze. Deze heb ik vervolgens als SVG's geimplementeerd in onze code. Een if statement bepaald vervolgens welke SVG laten zien wordt.
+```ejs
+ <% if (userInfo.rainAmount == 0) { %>
+                <img src="./images/barrel0.svg" alt="Rain barrel level 1">
+            <% } else if (userInfo.rainAmount >= 1 && userInfo.rainAmount <= 50) { %>
+                <img src="./images/barrel1.svg" alt="Rain barrel level 2">
+            <% } else if (userInfo.rainAmount >= 51 && userInfo.rainAmount <= 100) { %>
+                <img src="./images/barrel2.svg" alt="Rain barrel level 3">
+            <% } else if (userInfo.rainAmount >= 101 && userInfo.rainAmount <= 150) { %>
+                <img src="./images/barrel3.svg" alt="Rain barrel level 4">
+            <% } else if (userInfo.rainAmount >= 151 && userInfo.rainAmount <= 500) { %>
+                <img src="./images/barrel4.svg" alt="Rain barrel level 5">
+            <% } %>
+```
