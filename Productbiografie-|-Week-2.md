@@ -81,6 +81,7 @@ Vervolgens heb ik voor 5 verschillende 'thresholds' voor deze ton ontworpen. Hie
             <% } %>
 ```
 Vervolgens ben ik het design gaan aanpassen om de regenton daadwerkelijk in het design te krijgen. Om dit te doen moest ik het een klein beetje omgegooid worden:
+
 ![Homepage](https://github.com/Davi9898/Productbiografie/assets/76910947/1cf2c21f-2667-46dd-b407-88911674695c)
 
 ### Legen regenton
