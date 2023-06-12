@@ -66,7 +66,7 @@ app.get('/test', (req, res) => {
 Deze week heb ik het op me genomen om de regenton te gaan ontwerpen. Ik heb gekozen om een authentieke regenton te maken. Zo'n eentje die je in cartoons ziet. Omdat mensen denk ik vaak dit als beeld hebben bij een regenton. Deze ben ik gaan ontwerpen in Figma.
 ![Group 43](https://github.com/Davi9898/Productbiografie/assets/76910947/db0231f4-4725-411f-88d6-bc3e925f0212)
 
-Vervolgens heb ik voor 5 verschillende 'thresholds' deze ton ontworpen. Hiermee kunnen we de gebruiker laten weten hoe vol de ton zit op een visuele wijze. Deze heb ik vervolgens als SVG's geimplementeerd in onze code. Een if statement bepaald vervolgens welke SVG laten zien wordt.
+Vervolgens heb ik voor 5 verschillende 'thresholds' voor deze ton ontworpen. Hiermee kunnen we de gebruiker laten weten hoe vol de ton zit op een visuele wijze. Deze heb ik vervolgens als SVG's geimplementeerd in onze code. Een if statement bepaald vervolgens welke SVG laten zien wordt.
 ```ejs
  <% if (userInfo.rainAmount == 0) { %>
                 <img src="./images/barrel0.svg" alt="Rain barrel level 1">
