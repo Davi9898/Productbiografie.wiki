@@ -80,3 +80,43 @@ Vervolgens heb ik voor 5 verschillende 'thresholds' voor deze ton ontworpen. Hie
                 <img src="./images/barrel4.svg" alt="Rain barrel level 5">
             <% } %>
 ```
+Vervolgens ben ik het design gaan aanpassen om de regenton daadwerkelijk in het design te krijgen. Om dit te doen moest ik het een klein beetje omgegooid worden:
+![Homepage](https://github.com/Davi9898/Productbiografie/assets/76910947/1cf2c21f-2667-46dd-b407-88911674695c)
+
+### Legen regenton
+Het legen van de regenton is een belangrijk onderdeel van de ton. Er moet een button aanwezig zijn waar de ton mee geleegd kan worden zodat de gebruiker opnieuw water kan gaan vangen. Voor dit onderdeel had ik wat problemen omdat de ton de heletijd automatisch weer gevult werd nadat hij geleegd werd. Voor de button heb ik de volgende client-side JavaScript geschreven die 3 EventListeners toevoegt aan de buttons. De button geeft namelijk eerst een popup om een forgiving aspect toe te voegen aan het design. Gebruikers kunnen hierdoor niet perongeluk de ton legen.
+
+Server-side:
+```js
+app.post('/empty', (req, res) => {
+    console.log('Emptying the rain barrel...');
+    userInfo.rainAmount = 0;
+    userInfo.rainBarrelEmptied = true; // Set this to true when the rain barrel is emptied
+    res.status(200).json({ message: "Rain barrel emptied successfully." });
+});
+```
+Client-side:
+```js
+emptyButton.addEventListener('click', (e) => {
+    console.log('Empty button clicked');
+    e.preventDefault();
+    popup.classList.remove('none');
+});
+
+confirmEmptyButton.addEventListener('click', () => {
+    fetch('/empty', {
+        method: 'POST'
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.message);
+        window.location.reload();
+    });
+});
+
+cancelButton.addEventListener('click', () => {
+    console.log('Cancel button clicked');
+    popup.classList.add('none');
+});
+```
+De user info krijgt standaard mee dat de rainBarrelEmptied state false is waardoor we niet het probleem krijgen dat de ton onmiddelijk bijgevuld wordt wanneer deze geleegd is. Hierdoor kan de ton weer opnieuw regen verzamelen.
