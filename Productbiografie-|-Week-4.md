@@ -113,3 +113,15 @@ app.post('/edit', async (req, res) => {
     }
 });
 ```
+Om voor onze opdracht gever de onboarding weer te geven heb ik de volgende route geschreven om alle data te verwijderen uit de database zodat je weer op de onboarding kan komen. Anders kan dit namelijk niet meer.
+```js
+app.get('/reset', async (req, res) => {
+    try {
+        await UserInfo.deleteMany({});
+        res.send("All user data has been deleted.");
+    } catch (err) {
+        console.log(err);
+        res.status(500).send(err);
+    }
+});
+```
