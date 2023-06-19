@@ -95,8 +95,8 @@ app.post('/edit', async (req, res) => {
                 rainBarrels: req.body.Regentonnen
             },
             {
-                new: true, // This option asks mongoose to return the updated userInfo
-                useFindAndModify: false // To deal with MongoDB deprecation warning
+                new: true, // return de update userInfo
+                useFindAndModify: false // MONGODB deprecation warning
             }
         );
 
@@ -104,7 +104,7 @@ app.post('/edit', async (req, res) => {
             return res.status(404).send();
         }
 
-        // Render the settings page with the updated user info
+        // Render settings page met updated info
         return res.render('settings', { userInfo: updatedUserInfo, currentPage });
 
     } catch (error) {
