@@ -83,4 +83,33 @@ app.get('/settings', async (req, res) => {
         res.status(500).send(err);
     }
 });
+
+app.post('/edit', async (req, res) => {
+    const currentPage = 'settings';
+    try {
+        const updatedUserInfo = await UserInfo.findOneAndUpdate(
+            {}, 
+            {
+                roofSurface: req.body.Dakoppervlak,
+                waterDrains: req.body.Regenpijpen,
+                rainBarrels: req.body.Regentonnen
+            },
+            {
+                new: true, // This option asks mongoose to return the updated userInfo
+                useFindAndModify: false // To deal with MongoDB deprecation warning
+            }
+        );
+
+        if (!updatedUserInfo) {
+            return res.status(404).send();
+        }
+
+        // Render the settings page with the updated user info
+        return res.render('settings', { userInfo: updatedUserInfo, currentPage });
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).send(error);
+    }
+});
 ```
