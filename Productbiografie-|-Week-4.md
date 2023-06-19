@@ -24,7 +24,7 @@ const UserInfoSchema = new mongoose.Schema({
   rainBarrelEmptied: Boolean,
 });
 
-// Define a model
+
 const UserInfo = mongoose.model('UserInfo', UserInfoSchema);
 
 export { UserInfo };
