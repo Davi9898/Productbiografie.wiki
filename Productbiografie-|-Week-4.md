@@ -125,3 +125,50 @@ app.get('/reset', async (req, res) => {
     }
 });
 ```
+
+Vervolgens ben ik bijna bezig geweest om een functionaliteit toe te voegen aan onze applicatie die er voor zorgt dat er meerdere regentonnen bij komen. Dit is echter best een grote functionaliteit om te implementeren kwam ik achter. Dit heeft me redelijk wat tijd gekost maar heb toen besloten om toch verder te gaan met de core functionaliteit van het project. De extra regentonnen toevoegen is volgens de opdrachtgever niet persee core functionaliteit omdat de meeste mensen er toch maar 1 hebben. En omdat het om een prototype gaat is het geen probleem. 
+Vervolgens ben ik verder gegaan om een cron job te installeren in onze applicatie. Deze cron job wordt gebruikt om een vast moment van de dag te nemen om een functie uit te voeren. Ook kan je dit dus om de minuut doen. Eerst moet je deze importeren:
+```js
+import cron from 'node-cron';
+```
+Vervolgens heb ik mijn functie om het weer op te halen omgeschreven naar een updateWeather functie zodat we er een promise van kunnen maken en de gegevens in de database kunnen opzoeken. MongoDB accepteert geen callbacks dus gebruiken we een promise.
+```js
+async function updateWeatherData() {
+    try {
+        const userInfo = await UserInfo.findOne().sort('-_id').exec();
+        const data = await getWeatherData(52.37, 4.89, 'precipitation_sum', 'Europe/Berlin');
+
+        console.log(data)
+        let totalRain = userInfo.rainAmount || 0;
+        let fullRainBarrelDay = '';
+        let nextRainDay = '';
+        let nextRainAmount = 0;
+
+        data.daily.precipitation_sum.some((precipitation, index) => {
+            totalRain += (precipitation * userInfo.roofSurface);
+            if (totalRain > 400) {
+                fullRainBarrelDay = data.daily.time[index];
+                return true;
+            }
+            if (precipitation > 0 && nextRainDay === '') {
+                nextRainDay = data.daily.time[index];
+                nextRainAmount = precipitation;
+            }
+            return false;
+        });
+
+        userInfo.rainAmount = parseFloat((totalRain > 400 ? 400 : totalRain).toFixed(1));
+        userInfo.fullRainBarrelDay = fullRainBarrelDay ? fullRainBarrelDay : 'Geen volle ton in de komende 7 dagen.';
+        userInfo.nextRainDay = nextRainDay ? nextRainDay : 'Geen regen verwacht komende 7 dagen';
+        userInfo.nextRainAmount = nextRainAmount;
+
+        // Save updated userInfo
+        await userInfo.save();
+
+    } catch (error) {
+        console.error(`Error: ${error}`);
+    }
+}
+```
+Op de ochtend van de presentatie hebben we alles gemerged en zijn we erachter gekomen dat het niet meer werkte. Ik ben dit gaan bugfixen en kwam erachter dat Brent perongeluk alle inputs hetzelfde had gemaakt. Hierdoor werd het als een array naar de server gestuurd en deze kon dit niet accepteren waardoor de app crashte. 
+Hierna ben ik er achter gekomen dat de statistics.ejs view niet meer de data rendered door deze update van mijn code. Ook 
