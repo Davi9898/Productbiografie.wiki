@@ -44,3 +44,33 @@ export const collectAndStoreRainData = async (data, userInfo) => {
 }
 ```
 Deze functie verzamelt en slaat regengegevens op van de Meteo API. De functie gebruikt deze gegevens om de hoeveelheid regenwater te berekenen die de gebruiker met het oppervlakte van het dak kan verzamelen. Deze informatie wordt opgeslagen zodat we het kunnen gebruiken.
+
+Vervolgens heb ik een modal toegevoegd om aan de applicatie voor het weergeven van notificaties. Dit om feedback te geven aan de gebruiker wanneer de regenton bijvoorbeeld vol zit.
+```ejs
+<dialog open id="notification_modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h4>Notificaties</h4>
+        <p>Je regenton is bijna vol!</p>
+    </div>
+</dialog>
+```
+
+Ik heb dit gedaan door gebruik te maken van een svg en deze klikbaar te maken. Vervolgens heb ik een ::after toegevoegd op het div elementje wat rondom de SVG staat om een bolletje te creëren. Dit bolletje laat de gebruiker weten dat er een notificatie is.
+```css
+.notification_svg::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: rgb(255, 86, 86);
+    display: block;
+    position: absolute;
+    left:0;
+    bottom: 5px;
+    border-radius: 50%;
+}
+```
+![image](https://github.com/Davi9898/Productbiografie/assets/76910947/07c86f03-a6f5-4691-884d-eb023f860347)
+
+Vervolgens ben ik heel veel bugs gaan fixen, teveel om op te noemen. Allemaal te maken met de logica van de API en de styling. Vervolgens ben ik de regen gif gaan koppelen aan de precipitation sum. Wanneer deze hoger is dan 1mm krijgen we de regenanimatie te zien die we hier boven zien.
+
