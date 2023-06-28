@@ -78,4 +78,47 @@ const isRaining = weatherData.daily.precipitation_sum[0] > 1;
 
 Vervolgens ben ik heel veel bugs gaan fixen, teveel om op te noemen. Allemaal te maken met de logica van de API en de styling. Vervolgens ben ik de regen gif gaan koppelen aan de precipitation sum. Wanneer deze hoger is dan 1mm krijgen we de regenanimatie te zien die we hier boven zien.
 
+Om de voorspelling van wanneer de ton vol zit werkend te krijgen moet de functie veranderen:
 
+```js
+export const calculateAndStoreStatistics = async (data, userInfo) => {
+    let fullRainBarrelDay = '';
+    let nextRainDay = '';
+    let nextRainAmount = 0;
+
+    // Tijdelijke variabele voor regenhoeveelheden
+    let projectedRainAmount = userInfo.rainAmount;
+
+    for (let index = 0; index < data.daily.precipitation_sum.length; index++) {
+        const precipitation = data.daily.precipitation_sum[index];
+        
+        const rainInLitres = userInfo.roofSurface * precipitation;
+
+        // Toevoegen aan projected hoeveelheid
+        projectedRainAmount += rainInLitres;
+        
+        // Als het de eerste rainy day is noteer
+        if (precipitation > 0 && nextRainDay === '') {
+            nextRainDay = data.daily.time[index];
+            nextRainAmount = precipitation;
+        }
+
+        // Als de ton vol is en het is de eerste keer
+        if (projectedRainAmount >= 400 && fullRainBarrelDay === '') {
+            fullRainBarrelDay = data.daily.time[index];
+            // Stopt het toevoegen als het niet meer nodig is.
+            break;
+        }
+    }
+
+    userInfo.fullRainBarrelDay = fullRainBarrelDay ? fullRainBarrelDay : 'Niet bekend';
+    userInfo.nextRainDay = nextRainDay ? nextRainDay : 'Geen regen verwacht komende 7 dagen';
+    userInfo.nextRainAmount = nextRainAmount;
+
+    // Save updated userInfo
+    await userInfo.save();
+}
+```
+et doet dit door een tijdelijke variabele projectedRainAmount te maken, gebaseerd op de huidige userInfo.rainAmount. Deze variabele gedraagt zich als een simulatie van de rainAmount in je systeem. Het is onze zandbak om te spelen met hypothetische scenario's, zonder de echte data te verstoren.
+
+Vervolgens gaat de functie door elke dag in de weersvoorspelling en voegt de hoeveelheid regen die op die dag zou vallen toe aan projectedRainAmount. Op de eerste regendag noteert het die dag en de hoeveelheid regen. Het gaat door met het "vullen" van de projectedRainAmount tot het de capaciteit van de ton (400 liter) bereikt. Op dat moment noteert het die dag.
