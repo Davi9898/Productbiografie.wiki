@@ -72,5 +72,10 @@ Ik heb dit gedaan door gebruik te maken van een svg en deze klikbaar te maken. V
 ```
 ![image](https://github.com/Davi9898/Productbiografie/assets/76910947/07c86f03-a6f5-4691-884d-eb023f860347)
 
+```js
+const isRaining = weatherData.daily.precipitation_sum[0] > 1;
+```
+
 Vervolgens ben ik heel veel bugs gaan fixen, teveel om op te noemen. Allemaal te maken met de logica van de API en de styling. Vervolgens ben ik de regen gif gaan koppelen aan de precipitation sum. Wanneer deze hoger is dan 1mm krijgen we de regenanimatie te zien die we hier boven zien.
+
 
