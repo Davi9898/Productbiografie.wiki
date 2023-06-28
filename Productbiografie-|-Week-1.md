@@ -1,4 +1,3 @@
-# Week 1
 In week 1 zijn we begonnen met het bespreken met Brent en Martijn wat elkaar sterke kanten zijn. Brent is goed in het maken van designs en Martijn zijn sterke kant ligt bij Front-end. Zelf ben ik ook goed in Front-end en kan ik een beetje server-side programmeren. Na dat we kennis hadden gemaakt zijn we begonnen met het uitdenken van onze applicatie en hoe dit er uit zou moeten komen te zien. Dit hebben we gedaan in een Teams gesprek en hebben we verschillende onderdelen op ons Project board opgeschreven. Vervolgens hebben we een Figma bestand gemaakt en zijn we bezig gegaan met het maken van designs gezamenlijk. Omdat we deze week minder tijd hebben door pinksterdag kunnen we waarschijnlijk een minder mooi prototype opleveren dan we willen. Een vereiste van onze docenten was het opleveren van een prototype dat wel code bevat.
 
 ## API
