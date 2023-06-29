@@ -26,4 +26,4 @@ Onze applicatie maakt gebruik van een server-side API, die ik heb geïmplementee
 
 ## Human Centered Design
 
-We hebben wekelijks onze applicatie getest met onze opdrachtgevers. Door het te laten zien konden onze opdrachtgevers direct feedback geven op wat ze niet fijn vonden, of wat ze graag anders zouden zien. Ook hebben we zoveel mogelijk de gebruiker centraal proberen te stellen omdat spatWater dit erg belangrijk vindt.
+We hebben wekelijks onze applicatie getest met onze opdrachtgevers. Door het te laten zien konden onze opdrachtgevers direct feedback geven op wat ze niet fijn vonden, of wat ze graag anders zouden zien. Ook hebben we zoveel mogelijk de gebruiker centraal proberen te stellen omdat spatWater dit erg belangrijk vindt. Deze manier van werken vond ik erg fijn en hier heeft de gebruiker voordeel van.
