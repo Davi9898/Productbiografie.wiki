@@ -190,3 +190,6 @@ Vervolgens kon ik in de statistieken view een toevoeging maken van de onlangs to
 ```ejs
 <%= userInfo.nextRainDay %>
 <%= userInfo.fullRainBarrelDay %>
+
+## Presentatie week 3
+In week 3 hebben we ons nieuwe design laten zien van onze regenton en de werkende API. We kregen te horen dat het leuk was als er een animatie was. Deze hebben we uiteindelijk toegevoegd. Onze opdrachtgever was erg tevreden en wij moesten verder gaan werken aan onze applicatie.
