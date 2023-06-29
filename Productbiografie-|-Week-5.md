@@ -122,3 +122,6 @@ export const calculateAndStoreStatistics = async (data, userInfo) => {
 et doet dit door een tijdelijke variabele projectedRainAmount te maken, gebaseerd op de huidige userInfo.rainAmount. Deze variabele gedraagt zich als een simulatie van de rainAmount in je systeem. Het is onze zandbak om te spelen met hypothetische scenario's, zonder de echte data te verstoren.
 
 Vervolgens gaat de functie door elke dag in de weersvoorspelling en voegt de hoeveelheid regen die op die dag zou vallen toe aan projectedRainAmount. Op de eerste regendag noteert het die dag en de hoeveelheid regen. Het gaat door met het "vullen" van de projectedRainAmount tot het de capaciteit van de ton (400 liter) bereikt. Op dat moment noteert het die dag.
+
+## Eindpresentatie
+Bij onze eindpresentatie hebben we ons prototype gepresenteerd aan Timo en Mees. Ik ben samen met hen de prototype doorgelopen en daarna hebben ze feedback gegeven. Ze waren erg positief over ons prototype en vonden dat we goed gecommuniceerd hebben over wat wel en niet mogelijk zou zijn in de afgelopen 5 dagen.
