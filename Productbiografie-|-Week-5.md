@@ -123,5 +123,32 @@ et doet dit door een tijdelijke variabele projectedRainAmount te maken, gebaseer
 
 Vervolgens gaat de functie door elke dag in de weersvoorspelling en voegt de hoeveelheid regen die op die dag zou vallen toe aan projectedRainAmount. Op de eerste regendag noteert het die dag en de hoeveelheid regen. Het gaat door met het "vullen" van de projectedRainAmount tot het de capaciteit van de ton (400 liter) bereikt. Op dat moment noteert het die dag.
 
+Ook heb ik nog even een error state toegevoegd aan het einde. Hiervoor moest ik de fetch een beetje omschrijven:
+```js
+import fetch from 'node-fetch';
+
+export const getWeatherData = async (latitude, longitude, daily, timezone) => {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=${daily}&timezone=${encodeURIComponent(timezone)}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      // The response was not OK, throw an error
+      throw new Error(data.message || 'Unknown error occurred while fetching weather data');
+    }
+
+    // Return data if everything went well
+    return data;
+  } catch (error) {
+    // The error could be from fetch or if the response was not ok.
+    console.error(`Error: ${error}`);
+    throw error; // This will allow the calling function to handle the error as needed
+  }
+};
+```
+Zodat we een error state kunnen renderen wanneer de fetch niet goed gaat.
+
 ## Eindpresentatie
 Bij onze eindpresentatie hebben we ons prototype gepresenteerd aan Timo en Mees. Ik ben samen met hen de prototype doorgelopen en daarna hebben ze feedback gegeven. Ze waren erg positief over ons prototype en vonden dat we goed gecommuniceerd hebben over wat wel en niet mogelijk zou zijn in de afgelopen 5 dagen.
