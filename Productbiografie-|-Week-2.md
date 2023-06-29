@@ -122,5 +122,5 @@ cancelButton.addEventListener('click', () => {
 ```
 De user info krijgt standaard mee dat de rainBarrelEmptied state false is waardoor we niet het probleem krijgen dat de ton onmiddelijk bijgevuld wordt wanneer deze geleegd is. Hierdoor kan de ton weer opnieuw regen verzamelen.
 
-## API Code review met Justus
+## Code review met Justus
 We hebben met Justus een code review gedaan en zijn er achter gekomen dat we MagicLinks moeten gebruiken om de user in te loggen. Ook moeten we proberen de core functionaliteit eerst klaar te hebben voordat we aan andere zaken gaan werken.
