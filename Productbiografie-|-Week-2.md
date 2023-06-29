@@ -124,3 +124,6 @@ De user info krijgt standaard mee dat de rainBarrelEmptied state false is waardo
 
 ## Code review met Justus
 We hebben met Justus een code review gedaan en zijn er achter gekomen dat we MagicLinks moeten gebruiken om de user in te loggen. Ook moeten we proberen de core functionaliteit eerst klaar te hebben voordat we aan andere zaken gaan werken.
+
+## Presentatie week 2
+Deze week lieten we voor het eerst zien dat we een API werkend hadden aan onze opdrachtgever. En hoe het eruit zal zien als de regenton gevuld zou zijn. Voor volgende week hebben we beloofd een regenton te laten zien.
