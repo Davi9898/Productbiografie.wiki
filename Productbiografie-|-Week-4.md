@@ -172,3 +172,9 @@ async function updateWeatherData() {
 ```
 Op de ochtend van de presentatie hebben we alles gemerged en zijn we erachter gekomen dat het niet meer werkte. Ik ben dit gaan bugfixen en kwam erachter dat Brent perongeluk alle inputs hetzelfde had gemaakt. Hierdoor werd het als een array naar de server gestuurd en deze kon dit niet accepteren waardoor de app crashte. 
 Hierna ben ik er achter gekomen dat de statistics.ejs view niet meer de data rendered door deze update van mijn code. Ook 
+
+## Design review
+Met Vasilis ben ik deze week gaan kijken voor een mogelijkheid om meerdere tonnen te implementeren. Uiteindelijk blijkt dit nog best een lastige opgave om meerdere tonnen te implementeren. Ik ben dit gaan vragen omdat de functionaliteit erg lastig is om toe te voegen ben ik achter gekomen. Vasilis gaf aan dat het een moeilijke implementatie is om toe te voegen en ook veel werk geeft. Hij gaf wel enkele mogelijkheden dus als er tijd voor is willen we dit implementeren.
+
+## Code review met Robert
+Ik heb mijn product laten zien aan Robert en hij leek erg tevreden. Hij gaf als tip om een cron-job te gebruiken voor het dagelijks instellen van een API fetch.
