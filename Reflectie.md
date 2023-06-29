@@ -27,3 +27,7 @@ Onze applicatie maakt gebruik van een server-side API, die ik heb geïmplementee
 ## Human Centered Design
 
 We hebben wekelijks onze applicatie getest met onze opdrachtgevers. Door het te laten zien konden onze opdrachtgevers direct feedback geven op wat ze niet fijn vonden, of wat ze graag anders zouden zien. Ook hebben we zoveel mogelijk de gebruiker centraal proberen te stellen omdat spatWater dit erg belangrijk vindt. Deze manier van werken vond ik erg fijn en hier heeft de gebruiker voordeel van.
+
+## Niveau
+
+De afgelopen maanden ben ik wat mij betreft erg vooruit gegaan met mijn kennis op het gebied van webdevelopment en design. Ik moet zeggen na blok-tech te hebben gevolgd dat ik niet zeker wist of dit wat voor mij zou zijn. Ik had het namelijk erg moeilijk gehad met blok-tech en dacht dat dit ook wel weer lastig zou worden. M'n instinct klopte en het was weer erg lastig. Ik heb heel erg hard moeten werken afgelopen maanden om te komen waar ik nu sta. Ik vond het erg leuk en leerzaam en kan zeker beamen dat mijn niveau sterk verbeterd is sinds het begin van deze minor.
