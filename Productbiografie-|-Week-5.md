@@ -150,6 +150,8 @@ export const getWeatherData = async (latitude, longitude, daily, timezone) => {
 ```
 Zodat we een error state kunnen renderen wanneer de fetch niet goed gaat.
 
+Vervolgens heb ik ook nog de server gehost op Railway zodat deze online staat.
+
 ## Eindpresentatie
 Bij onze eindpresentatie hebben we ons prototype gepresenteerd aan Timo en Mees. Ik ben samen met hen de prototype doorgelopen en daarna hebben ze feedback gegeven. Ze waren erg positief over ons prototype en vonden dat we goed gecommuniceerd hebben over wat wel en niet mogelijk zou zijn in de afgelopen 5 dagen.
 
