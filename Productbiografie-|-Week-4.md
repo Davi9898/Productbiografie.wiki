@@ -178,3 +178,6 @@ Met Vasilis ben ik deze week gaan kijken voor een mogelijkheid om meerdere tonne
 
 ## Code review met Robert
 Ik heb mijn product laten zien aan Robert en hij leek erg tevreden. Hij gaf als tip om een cron-job te gebruiken voor het dagelijks instellen van een API fetch.
+
+## Presentatie week 4
+Tijdens onze presentatie van week 4 hebben we ons prototype laten zien die al redelijk de functionaliteit er in had zitten. Ze gaven aan dat bij de anmiatie er altijd een laagje water blijft liggen in de regenton. Dit omdat er altijd smurrie ligt onderin de regenton. We moesten verder werken aan onze applicatie en ons klaar maken voor de eindpresentatie.
