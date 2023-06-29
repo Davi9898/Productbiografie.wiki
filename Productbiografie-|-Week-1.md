@@ -96,6 +96,9 @@ Ook heb ik deze week de debrief geschreven aan de hand van de handleiding die Ko
 We zijn deze week begonnen met het maken van het eerste design voor ons prototype. We hebben gekozen om het design te maken in Figma omdat je hier efficiënt samen kan werken. Brent en ik zijn hier voornamelijk mee bezig geweest en Martijn is dit vervolgens om gaan zetten in code. We hebben gekozen om een uitschuifbaar menu te maken waarin de gebruiker naar haar gegevens kan kijken. Hier kunnen de gegevens vervolgens aangepast worden wanneer er bijvoorbeeld een nieuwe regenton is aangeschaft. Ook moet dit gebeuren als je bijvoorbeeld verhuist naar een andere locatie. We hebben gekozen om de button voor het legen van de regenton rood te maken zodat dit meld aan de gebruiker dat dit een onomkeerbare stap is. Ook wordt er nog een melding verstuurt aan de gebruiker. De regenton is nu nog een beetje schaars gemaakt maar hier willen we uiteindelijk een eigen illustratie voor gebruiken.
 ![Designvoorproductbio](https://github.com/Davi9898/Productbiografie/assets/76910947/79262809-86f4-4f60-b442-205c5822c8fe)
 
+## Presentatie week 1
+Tijdens de presentatie van week 1 hebben we te horen gekregen dat ze het erg knap vonden dat we al iets met code hadden gedaan. Ze wilden voor de regenton alleen echt een design hebben. Verder waren ze tevreden.
+
 
 ### Resources
 * https://meteoserver.nl/weersverwachting-API.php
